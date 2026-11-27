@@ -301,9 +301,9 @@ h2 { font-family: var(--font-display); font-weight: 800; text-wrap: balance; fon
 
 /* ---------- Certificates ---------- */
 .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.cert { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 22px 24px; }
-.cert-icon { width: 50px; height: 50px; border-radius: 50%; background: var(--mint); color: var(--green-deep); display: grid; place-items: center; font-size: 1.3rem; transition: transform 0.7s var(--ease), background 0.3s, color 0.3s; }
-.cert:hover .cert-icon { transform: rotate(360deg); background: var(--green); color: var(--ink); }
+.cert { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px; height: 100%; }
+.cert-preview { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 1.415; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.cert-details { min-width: 0; }
 .cert h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
 .cert p { color: var(--muted); font-size: 0.92rem; }
 .arrow-link { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; transition: background 0.3s, color 0.3s, transform 0.4s var(--ease); }
