@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Soft green blobs drifting in the background -->
+<div class="splash" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- Black curtain (page wipe). script.js controls it -->
+<div class="curtain intro" id="curtain" aria-hidden="true">
+  <div class="curtain-inner">
+    <div>anthony<span>.</span></div>
+    <div class="curtain-bar"></div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="wrap nav-inner" aria-label="Main">
+    <button class="brand" data-go="top"><span class="brand-mark">A</span>Anthony</button>
+    <div class="nav-links">
+      <button class="nav-link" data-go="about">About</button>
+      <button class="nav-link" data-go="skills">Skills</button>
+      <button class="nav-link" data-go="projects">Projects</button>
+      <button class="nav-link" data-go="certificates">Certificates</button>
+    </div>
+    <button class="btn btn-dark btn-small" data-go="contact">Contact me</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="name">
+          <span class="line"><b>Anthony</b></span>
+          <span class="line"><b>Adlawon</b></span>
+        </h1>
+        <p class="hero-intro">Aspiring IT professional focused on building reliable, user-friendly digital solutions for modern businesses. I create clean websites and develop practical technology skills to help organizations improve their online presence and productivity.</p>
+        <div class="cta-row">
+          <button class="btn btn-dark" data-go="projects">See my projects ↗</button>
+          <button class="btn btn-light" data-go="contact">Get in touch</button>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Age</dt><dd>21</dd></div>
+          <div class="fact"><dt>Based in</dt><dd>Bayugan City, PH</dd></div>
+          <div class="fact"><dt>Role</dt><dd>Web Developer</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <div class="ghost" aria-hidden="true">
+          <span>Developer</span><span>Developer</span><span>Developer</span><span>Developer</span>
+        </div>
+        <span class="spark s1" aria-hidden="true">✦</span>
+        <span class="spark s2" aria-hidden="true">✦</span>
+        <!-- Replace the .initial and .hint spans with <img src="your-photo.png" alt="Anthony"> when you have one -->
+        <div class="photo">
+          <span class="initial">A</span>
+          <span class="hint">[ Your photo goes here ]</span>
+          <span class="badge"><i></i>Open to work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MARQUEE (filled by script.js from your skill chips) ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="head fade">
+        <span class="label">Get to know me</span>
+        <h2>My profile</h2>
+      </div>
+
+      <div class="fade">
+        <div class="tabs" role="tablist" id="aboutTabs">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="story">My story</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="facts">Quick facts</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="experience">Experience</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="education">Education</button>
+        </div>
+
+        <!-- My story -->
+        <div class="panel" data-panel="story">
+          <div class="story">
+            <div class="story-text">
+              <p class="lead">I am a developing web developer who enjoys turning ideas into clear, practical websites that are easy for people to use.</p>
+              <p>I began building my interest in technology through IT studies and hands-on projects, where I discovered how HTML, CSS, and JavaScript can bring useful ideas to life. I enjoy creating responsive layouts, improving user experiences, and applying what I learn to real-world challenges.</p>
+              <p>I am continuously learning modern web development skills and strengthening my problem-solving abilities. I am looking for opportunities where I can grow alongside a collaborative team, contribute dependable work, and gain experience in a professional IT or online business environment.</p>
+            </div>
+            <div class="story-photo">[ Second photo ]</div>
+          </div>
+        </div>
+
+        <!-- Quick facts -->
+        <div class="panel" data-panel="facts" hidden>
+          <div class="fact-grid">
+            <div class="card hover fact-card"><span class="label">Age</span><strong>21</strong></div>
+            <div class="card hover fact-card"><span class="label">Based in</span><strong>Bayugan City</strong></div>
+            <div class="card hover fact-card"><span class="label">Languages</span><strong>English / Filipino</strong></div>
+            <div class="card hover fact-card"><span class="label">Focus</span><strong>Web Development</strong></div>
+          </div>
+          <div class="facts-interests">
+            <span class="label">Personal pursuits &amp; hobbies</span>
+            <h3>Interests &amp; Pursuits</h3>
+            <div class="interest-grid">
+              <article class="card hover interest-card">
+                <h3>Online Gaming</h3>
+                <p>I enjoy competitive and cooperative games that build strategic thinking, quick decisions, and teamwork.</p>
+              </article>
+              <article class="card hover interest-card">
+                <h3>Badminton</h3>
+                <p>Playing badminton keeps me active, sharpens my reflexes, and gives me a refreshing break from screen time.</p>
+              </article>
+              <article class="card hover interest-card">
+                <h3>Sci-Fi Cinema</h3>
+                <p>I’m drawn to science fiction that explores imaginative futures, space travel, artificial intelligence, and technology.</p>
+              </article>
+              <article class="card hover interest-card">
+                <h3>Rom-Com Anime Films</h3>
+                <p>I enjoy heartfelt romantic comedies, expressive animation, and witty character-driven stories.</p>
+              </article>
+              <article class="card hover interest-card">
+                <h3>Slice-of-Life Anime</h3>
+                <p>I appreciate the warmth, everyday moments, and emotional detail in slice-of-life storytelling.</p>
+              </article>
+              <article class="card hover interest-card">
+                <h3>Manga Reading</h3>
+                <p>I like exploring different genres through detailed artwork, thoughtful pacing, and imaginative worlds.</p>
+              </article>
+            </div>
+          </div>
+          <div class="facts-methodologies">
+            <h3>Personal Skills &amp; Methodologies</h3>
+            <p class="methodologies-intro">Rooted in academic commitment, team leadership, and the disciplined time management shaped by previous part-time work.</p>
+            <div class="methodology-grid">
+              <article class="card hover methodology-card">
+                <h4>Disciplined Time &amp; Workload Balance</h4>
+                <p>Balancing part-time work alongside demanding studies has helped me manage academic deadlines, lab submissions, and semester deliverables through time-blocking and accountability.</p>
+              </article>
+              <article class="card hover methodology-card">
+                <h4>Human-Centered Thinking (HUMSS to Tech)</h4>
+                <p>My humanities background informs a user-first approach to software, with an emphasis on clarity, empathy, accessibility, and intuitive communication in interfaces and team discussions.</p>
+              </article>
+              <article class="card hover methodology-card">
+                <h4>Adaptive Learning &amp; Modern Vibe Coding</h4>
+                <p>I learn new frameworks and syntax through focused self-study and AI-assisted workflows using tools like Antigravity, Claude Code, and VS Code to prototype course projects.</p>
+              </article>
+              <article class="card hover methodology-card">
+                <h4>Collaborative Teamwork &amp; Communication</h4>
+                <p>I enjoy collaborative lab work and team projects, communicate ideas clearly, welcome constructive peer code reviews, and share responsibility for project milestones.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="panel" data-panel="experience" hidden>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-year">2024</span>
+              <div>
+                <h3>Part-Time Freelance Website &amp; Automation Assistant</h3>
+                <p>Worked with GoHighLevel to build and customize websites, design customer-facing pages, and create backend automations. Helped improve lead management and streamlined basic business workflows through AI-assisted tools.</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-year">2025–2026</span>
+              <div>
+                <h3>Academic Website, Backend &amp; Database Projects</h3>
+                <p>Developed school projects involving responsive websites, backend systems, and database management. Applied HTML, CSS, JavaScript, and modern frameworks while practicing data organization, system logic, and collaborative development.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="panel" data-panel="education" hidden>
+          <div class="education-list">
+            <article class="education-item">
+              <span class="education-year">2022 – Present</span>
+              <div>
+                <h3>B.S. in Information Technology</h3>
+                <span class="label">Caraga State University — Main Campus</span>
+                <p>Currently pursuing IT studies with hands-on work in data structures and algorithms, web systems, database management systems, systems analysis and design, and object-oriented programming.</p>
+              </div>
+            </article>
+            <article class="education-item">
+              <span class="education-year">2020 – 2022</span>
+              <div>
+                <h3>Senior High School — Humanities and Social Sciences</h3>
+                <span class="label">Agusan del Sur College (ADSC)</span>
+                <p>Graduated with High Honors, strengthening communication, critical thinking, research, and intellectual curiosity.</p>
+              </div>
+            </article>
+            <article class="education-item">
+              <span class="education-year">2016 – 2020</span>
+              <div>
+                <h3>Junior High School Curriculum</h3>
+                <span class="label">Agusan del Sur College (ADSC)</span>
+                <p>Completed junior high school with Academic Honors and developed an early foundation in mathematics, science, technology, and collaborative learning.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="head fade">
+        <span class="label">Tech skills</span>
+        <h2>Tools I work with</h2>
+        <p>The languages, frameworks and tools I use to build things.</p>
+      </div>
+
+      <div class="skill-grid">
+        <div class="fade" style="transition-delay: 0ms">
+          <div class="card hover skill-card">
+            <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>Frontend</h3>
+            <div class="chips">
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Nuxt.js</span><span class="chip">Next.js</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade" style="transition-delay: 110ms">
+          <div class="card hover skill-card">
+            <span class="skill-icon" aria-hidden="true">{ }</span>
+            <h3>Backend &amp; Data</h3>
+            <div class="chips">
+              <span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">NestJS</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade" style="transition-delay: 220ms">
+          <div class="card hover skill-card">
+            <span class="skill-icon" aria-hidden="true">&gt;_</span>
+            <h3>Tools</h3>
+            <div class="chips">
+              <span class="chip">Git &amp; GitHub</span><span class="chip">VS Code</span><span class="chip">Postman</span><span class="chip">Thunder Client</span><span class="chip">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="head fade">
+        <span class="label">Recent projects</span>
+        <h2>Things I've built</h2>
+        <p>Pick a project to see what it is and how I made it.</p>
+      </div>
+
+      <div class="showcase fade">
+        <!-- Buttons are made by script.js from the PROJECTS list -->
+        <div class="project-list" role="tablist" aria-label="Projects" id="projectList"></div>
+
+        <!-- Replace the .shot div with <img src="your-screenshot.png" alt=""> when you have one -->
+        <figure class="polaroid" id="projectPic">
+          <div class="shot" id="projectShot">[ Project screenshot ]</div>
+          <figcaption id="projectCaption"></figcaption>
+        </figure>
+
+        <div class="project-info panel" id="projectInfo">
+          <span class="label" id="projectYear"></span>
+          <h3 id="projectTitle"></h3>
+          <p id="projectText"></p>
+          <div class="tags" id="projectTags"></div>
+          <div class="links">
+            <a class="btn btn-dark btn-small" id="projectLive" href="#">Live site ↗</a>
+            <a class="btn btn-light btn-small" id="projectCode" href="#">Source code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATES ============ -->
+  <section id="certificates">
+    <div class="wrap">
+      <div class="head fade">
+        <span class="label">Certificates</span>
+        <h2>Proof of the work</h2>
+        <p>Courses and trainings I have completed.</p>
+      </div>
+
+      <div class="cert-grid">
+        <div class="fade" style="transition-delay: 0ms">
+          <a class="card hover cert" href="../Certificate/HTML.pdf" target="_blank" rel="noopener">
+            <span class="cert-icon" aria-hidden="true">★</span>
+            <div><h3>Introduction to HTML</h3><p>Sololearn · 2026</p></div>
+            <span class="arrow-link" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="fade" style="transition-delay: 110ms">
+          <a class="card hover cert" href="../Certificate/CSS.pdf" target="_blank" rel="noopener">
+            <span class="cert-icon" aria-hidden="true">★</span>
+            <div><h3>Introduction to CSS</h3><p>Sololearn · 2026</p></div>
+            <span class="arrow-link" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="fade" style="transition-delay: 0ms">
+          <a class="card hover cert" href="../Certificate/JAVASCRIPT.pdf" target="_blank" rel="noopener">
+            <span class="cert-icon" aria-hidden="true">★</span>
+            <div><h3>Introduction to JavaScript</h3><p>Sololearn · 2026</p></div>
+            <span class="arrow-link" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="fade">
+        <div class="contact-panel">
+          <div class="contact-grid">
+            <div class="contact-left">
+              <span class="label">Get in touch</span>
+              <h2 class="contact-title">Let's <em>talk.</em></h2>
+              <p>Have a role, a project, or just want to say hi? Send a message and I will get back to you.</p>
+              <div class="email-row">
+                <a class="email" id="emailLink" href="mailto:anthonyadlawon2005@gmail.com">anthonyadlawon2005@gmail.com</a>
+                <button class="copy" id="copyBtn" type="button">Copy</button>
+              </div>
+              <div class="socials">
+                <a class="social" href="https://github.com/daijoubu-desuka" target="_blank" rel="noopener noreferrer">GitHub<span>↗</span></a>
+                <a class="social" href="https://www.linkedin.com/in/anthony-adlawon/" target="_blank" rel="noopener noreferrer">LinkedIn<span>↗</span></a>
+              </div>
+            </div>
+
+            <form class="form" id="contactForm">
+              <div class="field">
+                <label for="contact-name">Your name</label>
+                <input id="contact-name" name="name" placeholder="Juan Dela Cruz" required>
+              </div>
+              <div class="field">
+                <label for="contact-email">Your email</label>
+                <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
+              </div>
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me about the role or project" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-green">Send message ↗</button>
+              <p class="form-note" id="formNote" role="status" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span class="year">2026</span> Anthony Adlawon. All rights reserved.</span>
+    <button data-go="top">Back to top ↑</button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
