@@ -37,7 +37,6 @@ document.querySelectorAll(".year").forEach((el) => {
 
 /* ---------- 2. CURTAIN ---------- */
 const curtain = document.getElementById("curtain");
-let curtainBusy = false;
 
 function setPhase(phase) {
   // phase is "intro", "cover", "reveal" or "idle"
@@ -51,29 +50,6 @@ if (reducedMotion) {
   setTimeout(() => setPhase("reveal"), 950);
   setTimeout(() => setPhase("idle"), 1700);
 }
-
-function jumpTo(id) {
-  if (id === "top") {
-    window.scrollTo(0, 0);
-  } else {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView();
-  }
-}
-
-function go(id) {
-  if (reducedMotion) { jumpTo(id); return; }
-  if (curtainBusy) return;
-  curtainBusy = true;
-  setPhase("cover");                                          // 1. curtain slides up over the page
-  setTimeout(() => { jumpTo(id); setPhase("reveal"); }, 520); // 2. jump, then lift the curtain
-  setTimeout(() => { setPhase("idle"); curtainBusy = false; }, 1250);
-}
-
-// Every button with data-go="section-id" triggers the wipe + jump
-document.querySelectorAll("[data-go]").forEach((btn) => {
-  btn.addEventListener("click", () => go(btn.dataset.go));
-});
 
 /* ---------- 3. SCROLL FADE-IN ---------- */
 const fadeEls = document.querySelectorAll(".fade");
@@ -93,38 +69,47 @@ if ("IntersectionObserver" in window) {
 
 /* ---------- 4. NAVIGATION (shadow on scroll + active link) ---------- */
 const nav = document.getElementById("nav");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.getElementById("site-menu");
+
+function closeMenu() {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
+  navLinks.classList.remove("open");
+}
+
+menuToggle.addEventListener("click", () => {
+  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  menuToggle.setAttribute("aria-label", isExpanded ? "Open menu" : "Close menu");
+  navLinks.classList.toggle("open", !isExpanded);
+});
+
+navLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+
 window.addEventListener("scroll", () => {
   nav.classList.toggle("scrolled", window.scrollY > 20);
 }, { passive: true });
 
-const navLinks = document.querySelectorAll(".nav-link");
-const sectionIds = ["about", "skills", "projects", "certificates", "contact"];
-
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.dataset.go === entry.target.id);
-        });
-      }
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-
-  sectionIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) sectionObserver.observe(el);
-  });
-}
-
 /* ---------- 5. HERO MOUSE MOVEMENT ---------- */
 const hero = document.getElementById("hero");
-hero.addEventListener("mousemove", (e) => {
-  if (reducedMotion) return;
-  const r = hero.getBoundingClientRect();
-  hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5) * 2);
-  hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5) * 2);
-});
+if (hero) {
+  hero.addEventListener("mousemove", (e) => {
+    if (reducedMotion) return;
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5) * 2);
+    hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5) * 2);
+  });
+}
 
 /* ---------- 6. MARQUEE ---------- */
 // Collect every real skill chip (skip the [placeholders]) and repeat them
@@ -134,21 +119,23 @@ const skillNames = [...document.querySelectorAll("#skills .chip")]
   .filter((name) => !name.startsWith("["));
 
 const marqueeTrack = document.getElementById("marqueeTrack");
-marqueeTrack.replaceChildren();
+if (marqueeTrack) {
+  marqueeTrack.replaceChildren();
 
-// Two identical groups keep the loop seamless: at -50%, the second
-// group is exactly where the first started.
-for (let i = 0; i < 2; i++) {
-  const group = document.createElement("div");
-  group.className = "marquee-group";
-  group.setAttribute("aria-hidden", "true");
-  skillNames.forEach((name) => {
-    const item = document.createElement("span");
-    item.className = "marquee-item";
-    item.textContent = name;
-    group.appendChild(item);
-  });
-  marqueeTrack.appendChild(group);
+  // Two identical groups keep the loop seamless: at -50%, the second
+  // group is exactly where the first started.
+  for (let i = 0; i < 2; i++) {
+    const group = document.createElement("div");
+    group.className = "marquee-group";
+    group.setAttribute("aria-hidden", "true");
+    skillNames.forEach((name) => {
+      const item = document.createElement("span");
+      item.className = "marquee-item";
+      item.textContent = name;
+      group.appendChild(item);
+    });
+    marqueeTrack.appendChild(group);
+  }
 }
 
 /* ---------- 7. ABOUT TABS ---------- */
@@ -173,77 +160,81 @@ const projectList = document.getElementById("projectList");
 const projectPic = document.getElementById("projectPic");
 const projectInfo = document.getElementById("projectInfo");
 
-// Build one button per project
-PROJECTS.forEach((p, i) => {
-  const btn = document.createElement("button");
-  btn.className = "project-tab";
-  btn.setAttribute("role", "tab");
-  btn.textContent = p.title;
-  btn.addEventListener("click", () => showProject(i));
-  projectList.appendChild(btn);
-});
-
-function showProject(index) {
-  const p = PROJECTS[index];
-
-  // highlight the active button
-  [...projectList.children].forEach((btn, i) => {
-    btn.classList.toggle("active", i === index);
-    btn.setAttribute("aria-selected", i === index);
+if (projectList) {
+  // Build one button per project
+  PROJECTS.forEach((p, i) => {
+    const btn = document.createElement("button");
+    btn.className = "project-tab";
+    btn.setAttribute("role", "tab");
+    btn.textContent = p.title;
+    btn.addEventListener("click", () => showProject(i));
+    projectList.appendChild(btn);
   });
 
-  // fill in the text
-  document.getElementById("projectYear").textContent = p.year;
-  document.getElementById("projectTitle").textContent = p.title;
-  document.getElementById("projectText").textContent = p.text;
-  document.getElementById("projectCaption").textContent = p.title;
-  const liveLink = document.getElementById("projectLive");
-  const codeLink = document.getElementById("projectCode");
-  liveLink.href = p.live;
-  codeLink.href = p.code;
-  liveLink.hidden = p.live === "#";
-  codeLink.hidden = p.code === "#";
-  const projectShot = document.getElementById("projectShot");
-  projectShot.style.background =
-    "linear-gradient(150deg, " + p.colors[0] + ", " + p.colors[1] + ")";
-  projectShot.innerHTML = '<img src="' + p.image + '" alt="' + p.title + ' project screenshot">';
+  function showProject(index) {
+    const p = PROJECTS[index];
 
-  const tags = document.getElementById("projectTags");
-  tags.innerHTML = "";
-  p.tags.forEach((t) => {
-    const span = document.createElement("span");
-    span.className = "tag";
-    span.textContent = t;
-    tags.appendChild(span);
-  });
+    // highlight the active button
+    [...projectList.children].forEach((btn, i) => {
+      btn.classList.toggle("active", i === index);
+      btn.setAttribute("aria-selected", i === index);
+    });
 
-  // replay the little entrance animations
-  replayAnimation(projectPic);
-  replayAnimation(projectInfo);
+    // fill in the text
+    document.getElementById("projectYear").textContent = p.year;
+    document.getElementById("projectTitle").textContent = p.title;
+    document.getElementById("projectText").textContent = p.text;
+    document.getElementById("projectCaption").textContent = p.title;
+    const liveLink = document.getElementById("projectLive");
+    const codeLink = document.getElementById("projectCode");
+    liveLink.href = p.live;
+    codeLink.href = p.code;
+    liveLink.hidden = p.live === "#";
+    codeLink.hidden = p.code === "#";
+    const projectShot = document.getElementById("projectShot");
+    projectShot.style.background =
+      "linear-gradient(150deg, " + p.colors[0] + ", " + p.colors[1] + ")";
+    projectShot.innerHTML = '<img src="' + p.image + '" alt="' + p.title + ' project screenshot">';
+
+    const tags = document.getElementById("projectTags");
+    tags.innerHTML = "";
+    p.tags.forEach((t) => {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = t;
+      tags.appendChild(span);
+    });
+
+    // replay the little entrance animations
+    replayAnimation(projectPic);
+    replayAnimation(projectInfo);
+  }
+
+  showProject(0);
 }
-
-showProject(0);
 
 /* ---------- 9. CONTACT ---------- */
 const emailLink = document.getElementById("emailLink");
-emailLink.href = "mailto:" + EMAIL;
-emailLink.textContent = EMAIL;
+if (emailLink) {
+  emailLink.href = "mailto:" + EMAIL;
+  emailLink.textContent = EMAIL;
 
-const copyBtn = document.getElementById("copyBtn");
-copyBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(EMAIL)
-    .then(() => {
-      copyBtn.textContent = "Copied";
-      setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
-    })
-    .catch(() => { copyBtn.textContent = "Copy"; });
-});
+  const copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(EMAIL)
+      .then(() => {
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      })
+      .catch(() => { copyBtn.textContent = "Copy"; });
+  });
 
-const contactForm = document.getElementById("contactForm");
-const formNote = document.getElementById("formNote");
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  // TODO: connect this to a form service (Formspree, EmailJS, Web3Forms) when you host the site.
-  formNote.textContent = "This form is not connected yet. Hook it up to a form service when you host the site, then messages will reach your inbox.";
-  formNote.hidden = false;
-});
+  const contactForm = document.getElementById("contactForm");
+  const formNote = document.getElementById("formNote");
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    // TODO: connect this to a form service (Formspree, EmailJS, Web3Forms) when you host the site.
+    formNote.textContent = "This form is not connected yet. Hook it up to a form service when you host the site, then messages will reach your inbox.";
+    formNote.hidden = false;
+  });
+}
