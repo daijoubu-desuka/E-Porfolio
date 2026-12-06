@@ -72,6 +72,16 @@ const nav = document.getElementById("nav");
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.getElementById("site-menu");
 
+function clearUrlHash() {
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+clearUrlHash();
+setTimeout(clearUrlHash, 0);
+window.addEventListener("load", clearUrlHash, { once: true });
+
 function closeMenu() {
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open menu");
@@ -85,17 +95,23 @@ menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open", !isExpanded);
 });
 
-navLinks.addEventListener("click", (event) => {
-  if (event.target.closest("a")) closeMenu();
+document.querySelectorAll("[data-scroll]").forEach((control) => {
+  control.addEventListener("click", () => {
+    const target = document.getElementById(control.dataset.scroll);
+    if (!target) return;
+    closeMenu();
+    clearUrlHash();
+    target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  });
 });
 
-const sectionLinks = [...navLinks.querySelectorAll(".nav-link[href^='#']")];
+const sectionLinks = [...navLinks.querySelectorAll(".nav-link[data-scroll]")];
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       sectionLinks.forEach((link) => {
-        const isActive = link.hash === "#" + entry.target.id;
+        const isActive = link.dataset.scroll === entry.target.id;
         link.classList.toggle("active", isActive);
         if (isActive) {
           link.setAttribute("aria-current", "location");
@@ -107,7 +123,7 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-45% 0px -50% 0px" });
 
   sectionLinks.forEach((link) => {
-    const section = document.querySelector(link.hash);
+    const section = document.getElementById(link.dataset.scroll);
     if (section) sectionObserver.observe(section);
   });
 }

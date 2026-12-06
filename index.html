@@ -14,16 +14,16 @@
 <div class="curtain intro" id="curtain" aria-hidden="true"><div class="curtain-inner"><div>anthony<span>.</span></div><div class="curtain-bar"></div></div></div>
 <header class="nav" id="nav">
   <nav class="wrap nav-inner" aria-label="Main">
-    <a class="brand" href="#hero"><span class="brand-mark">A</span>Anthony</a>
+    <button class="brand" type="button" data-scroll="hero"><span class="brand-mark">A</span>Anthony</button>
     <div class="nav-links" id="site-menu">
-      <a class="nav-link active" href="#hero" aria-current="location">Home</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#skills">Skills</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#certificates">Certificates</a>
-      <a class="nav-link mobile-contact" href="#contact">Contact</a>
+      <button class="nav-link active" type="button" data-scroll="hero" aria-current="location">Home</button>
+      <button class="nav-link" type="button" data-scroll="about">About</button>
+      <button class="nav-link" type="button" data-scroll="skills">Skills</button>
+      <button class="nav-link" type="button" data-scroll="projects">Projects</button>
+      <button class="nav-link" type="button" data-scroll="certificates">Certificates</button>
+      <button class="nav-link mobile-contact" type="button" data-scroll="contact">Contact</button>
     </div>
-    <a class="btn btn-dark btn-small contact-cta" href="#contact">Contact me</a>
+    <button class="btn btn-dark btn-small contact-cta" type="button" data-scroll="contact">Contact me</button>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </nav>
 </header>
@@ -38,8 +38,8 @@
         </h1>
         <p class="hero-intro">Aspiring IT professional focused on building reliable, user-friendly digital solutions for modern businesses. I create clean websites and develop practical technology skills to help organizations improve their online presence and productivity.</p>
         <div class="cta-row">
-          <a class="btn btn-dark" href="#projects">See my projects ↗</a>
-          <a class="btn btn-light" href="#contact">Get in touch</a>
+          <button class="btn btn-dark" type="button" data-scroll="projects">See my projects ↗</button>
+          <button class="btn btn-light" type="button" data-scroll="contact">Get in touch</button>
         </div>
         <dl class="facts">
           <div class="fact"><dt>Age</dt><dd>21</dd></div>
@@ -360,7 +360,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><span>&#169; <span class="year">2026</span> Anthony Adlawon. All rights reserved.</span><a href="#hero">Back to top &#8593;</a></div></footer>
+<footer><div class="wrap foot"><span>&#169; <span class="year">2026</span> Anthony Adlawon. All rights reserved.</span><button type="button" data-scroll="hero">Back to top &#8593;</button></div></footer>
 <script src="script.js"></script>
 </body>
 </html>
