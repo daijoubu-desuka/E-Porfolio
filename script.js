@@ -89,6 +89,29 @@ navLinks.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
 
+const sectionLinks = [...navLinks.querySelectorAll(".nav-link[href^='#']")];
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      sectionLinks.forEach((link) => {
+        const isActive = link.hash === "#" + entry.target.id;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+
+  sectionLinks.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
     closeMenu();
