@@ -13,10 +13,10 @@
 
 /* ---------- 1. YOUR PROJECTS (edit this) ---------- */
 const PROJECTS = [
-  { title: "Intercodam", year: "2026", text: "Built and maintained a GoHighLevel business website for Intercodam, a Netherlands-based tile and bathroom showroom. Configured website content and customer-facing pages while supporting the backend setup for appointments and lead management.", tags: ["GoHighLevel", "Website Management", "Backend", "CRM"], live: "https://intercodam.com/", code: "#", image: "assets/intercodam.png", colors: ["#0c0f0d", "#18c964"] },
-  { title: "BalayHub", year: "2026", text: "Created a browser-based real estate platform for residential and commercial listings in Butuan City. Users can browse properties, save favorites, and submit viewing requests through a responsive Vue 3 interface.", tags: ["Nuxt 3", "Vue 3", "Pinia", "Frontend"], live: "https://daijoubu-desuka.github.io/balay-hub/", code: "https://github.com/daijoubu-desuka/balay-hub", image: "assets/balay-hub.png", colors: ["#0b8a43", "#b8f578"] },
-  { title: "VisionGuard", year: "2026", text: "Developed a Python computer vision application for real-time drowsiness detection, facial expression analysis, motion-based people counting, color tracking, event logging, and screenshot capture.", tags: ["Python", "OpenCV", "Computer Vision", "Monitoring"], live: "#", code: "https://github.com/daijoubu-desuka/vision-guard", image: "assets/vision-guard.png", colors: ["#14382a", "#6ee8be"] },
-  { title: "Hakuchi", year: "2026", text: "Built a personal HTML and CSS web project showcasing a profile, technical skills, education, project experience, and contact section. It was created as a hands-on activity to practice basic web development and page structure.", tags: ["HTML", "CSS", "Web Design"], live: "https://daijoubu-desuka.github.io/hakuchi/", code: "https://github.com/daijoubu-desuka/hakuchi", image: "assets/hakuchi.png", colors: ["#18c964", "#0c0f0d"] },
+  { title: "Intercodam", year: "2026", text: "Built and maintained a GoHighLevel business website for Intercodam, a Netherlands-based tile and bathroom showroom. Configured website content and customer-facing pages while supporting the backend setup for appointments and lead management.", tags: ["GoHighLevel", "Website Management", "Backend", "CRM"], live: "https://intercodam.com/", code: "#", image: "assets/intercodam.webp", colors: ["#0c0f0d", "#18c964"] },
+  { title: "BalayHub", year: "2026", text: "Created a browser-based real estate platform for residential and commercial listings in Butuan City. Users can browse properties, save favorites, and submit viewing requests through a responsive Vue 3 interface.", tags: ["Nuxt 3", "Vue 3", "Pinia", "Frontend"], live: "https://daijoubu-desuka.github.io/balay-hub/", code: "https://github.com/daijoubu-desuka/balay-hub", image: "assets/balay-hub.webp", colors: ["#0b8a43", "#b8f578"] },
+  { title: "VisionGuard", year: "2026", text: "Developed a Python computer vision application for real-time drowsiness detection, facial expression analysis, motion-based people counting, color tracking, event logging, and screenshot capture.", tags: ["Python", "OpenCV", "Computer Vision", "Monitoring"], live: "#", code: "https://github.com/daijoubu-desuka/vision-guard", image: "assets/vision-guard.webp", colors: ["#14382a", "#6ee8be"] },
+  { title: "Hakuchi", year: "2026", text: "Built a personal HTML and CSS web project showcasing a profile, technical skills, education, project experience, and contact section. It was created as a hands-on activity to practice basic web development and page structure.", tags: ["HTML", "CSS", "Web Design"], live: "https://daijoubu-desuka.github.io/hakuchi/", code: "https://github.com/daijoubu-desuka/hakuchi", image: "assets/hakuchi.webp", colors: ["#18c964", "#0c0f0d"] },
 ];
 
 const EMAIL = "anthonyadlawon2005@gmail.com";
@@ -26,8 +26,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 /* Small helper: restart a CSS animation on an element */
 function replayAnimation(el) {
   el.style.animation = "none";
-  void el.offsetWidth;          // force the browser to notice the change
-  el.style.animation = "";
+  requestAnimationFrame(() => {
+    el.style.animation = "";
+  });
 }
 
 /* ---------- Year in the page ---------- */
@@ -270,7 +271,14 @@ if (projectList) {
     const projectShot = document.getElementById("projectShot");
     projectShot.style.background =
       "linear-gradient(150deg, " + p.colors[0] + ", " + p.colors[1] + ")";
-    projectShot.innerHTML = '<img src="' + p.image + '" alt="' + p.title + ' project screenshot">';
+    const projectImage = document.createElement("img");
+    projectImage.src = p.image;
+    projectImage.alt = p.title + " project screenshot";
+    projectImage.width = 1000;
+    projectImage.height = 625;
+    projectImage.loading = "lazy";
+    projectImage.decoding = "async";
+    projectShot.replaceChildren(projectImage);
 
     const tags = document.getElementById("projectTags");
     tags.innerHTML = "";
