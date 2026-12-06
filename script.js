@@ -4,11 +4,10 @@
    2. Curtain (page wipe)
    3. Scroll fade-in
    4. Navigation
-   5. Hero mouse movement
-   6. Marquee
-   7. About tabs
-   8. Projects
-   9. Contact (copy email + form)
+   5. Marquee
+   6. About tabs
+   7. Projects
+   8. Contact (copy email + form)
    ============================================================ */
 
 /* ---------- 1. YOUR PROJECTS (edit this) ---------- */
@@ -140,18 +139,7 @@ window.addEventListener("scroll", () => {
   nav.classList.toggle("scrolled", window.scrollY > 20);
 }, { passive: true });
 
-/* ---------- 5. HERO MOUSE MOVEMENT ---------- */
-const hero = document.getElementById("hero");
-if (hero) {
-  hero.addEventListener("mousemove", (e) => {
-    if (reducedMotion) return;
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5) * 2);
-    hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5) * 2);
-  });
-}
-
-/* ---------- 6. MARQUEE ---------- */
+/* ---------- 5. MARQUEE ---------- */
 // Collect every real skill chip (skip the [placeholders]) and repeat them
 // so the scrolling strip never runs out.
 const skillNames = [...document.querySelectorAll("#skills .chip")]
@@ -178,7 +166,7 @@ if (marqueeTrack) {
   }
 }
 
-/* ---------- 7. ABOUT TABS ---------- */
+/* ---------- 6. ABOUT TABS ---------- */
 const aboutTabs = document.querySelectorAll("#aboutTabs .tab");
 const aboutPanels = document.querySelectorAll("[data-panel]");
 
@@ -213,7 +201,7 @@ aboutTabs.forEach((tab) => {
   }
 });
 
-/* ---------- 8. PROJECTS ---------- */
+/* ---------- 7. PROJECTS ---------- */
 const projectList = document.getElementById("projectList");
 const projectPic = document.getElementById("projectPic");
 const projectInfo = document.getElementById("projectInfo");
@@ -274,8 +262,8 @@ if (projectList) {
     const projectImage = document.createElement("img");
     projectImage.src = p.image;
     projectImage.alt = p.title + " project screenshot";
-    projectImage.width = 1000;
-    projectImage.height = 625;
+    projectImage.width = 720;
+    projectImage.height = 450;
     projectImage.loading = "lazy";
     projectImage.decoding = "async";
     projectShot.replaceChildren(projectImage);
@@ -297,7 +285,7 @@ if (projectList) {
   showProject(0);
 }
 
-/* ---------- 9. CONTACT ---------- */
+/* ---------- 8. CONTACT ---------- */
 const emailLink = document.getElementById("emailLink");
 if (emailLink) {
   emailLink.href = "mailto:" + EMAIL;

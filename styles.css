@@ -5,6 +5,30 @@
    curtain that wipes across the screen when you change sections.
    Change the colors here and the whole site follows.
    ============================================================ */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("assets/fonts/source-serif-4-latin-italic.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --bg: #fbfdfb;
@@ -134,7 +158,6 @@ header, main, footer { position: relative; z-index: 1; }
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
   font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 8.4vw, 7.2rem); line-height: 0.92; letter-spacing: -0.02em;
   white-space: nowrap; text-transform: uppercase; user-select: none;
-  transform: translate(calc(var(--px, 0) * -22px), calc(var(--py, 0) * -14px)); transition: transform 0.5s ease-out;
 }
 .ghost span { color: transparent; -webkit-text-stroke: 1.5px rgba(12, 15, 13, 0.1); }
 .ghost span:nth-child(even) { color: rgba(24, 201, 100, 0.13); -webkit-text-stroke: 0; }
@@ -142,7 +165,7 @@ header, main, footer { position: relative; z-index: 1; }
   position: relative; width: min(330px, 78%); aspect-ratio: 3 / 4; border-radius: 30px;
   background: linear-gradient(165deg, #d6fae4 0%, #6fe3a2 55%, var(--green) 100%);
   display: grid; place-items: center; box-shadow: 0 30px 70px rgba(11, 138, 67, 0.28);
-  transform: translate(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 9px)) rotate(2deg); transition: transform 0.5s ease-out;
+  transform: rotate(2deg);
 }
 .photo > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: center; }
 .photo .initial { font-family: var(--font-display); font-weight: 800; font-size: clamp(7rem, 15vw, 11rem); line-height: 1; color: #fff; }
@@ -152,7 +175,8 @@ header, main, footer { position: relative; z-index: 1; }
   background: var(--ink); color: #fff; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
   box-shadow: var(--shadow); animation: bob 4s ease-in-out infinite;
 }
-.badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: pulse 1.8s infinite; }
+.badge i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.badge i::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--green); border-radius: 50%; animation: pulse 1.8s ease-out infinite; }
 .spark { position: absolute; color: var(--green); font-size: 1.5rem; animation: twinkle 3s ease-in-out infinite; }
 .spark.s1 { top: 6%; right: 8%; }
 .spark.s2 { bottom: 10%; left: 4%; color: var(--ink); animation-delay: 1.2s; font-size: 1.1rem; }
@@ -386,7 +410,7 @@ h2, .contact-title { font-weight: 500; letter-spacing: -0.02em; }
 @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(70px, 50px) scale(1.18); } }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
 @keyframes twinkle { 0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.2) rotate(90deg); opacity: 1; } }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(24, 201, 100, 0.7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(24, 201, 100, 0); } }
+@keyframes pulse { from { transform: scale(0.6); opacity: 0.8; } to { transform: scale(2.4); opacity: 0; } }
 @keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* People who turn off motion in their OS get a still page */
