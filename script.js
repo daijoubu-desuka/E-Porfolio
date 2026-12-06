@@ -183,15 +183,33 @@ const aboutPanels = document.querySelectorAll("[data-panel]");
 
 aboutTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
+    activateAboutTab(tab);
+  });
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...aboutTabs];
+    const currentIndex = tabs.indexOf(tab);
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+    if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = tabs.length - 1;
+    activateAboutTab(tabs[nextIndex]);
+    tabs[nextIndex].focus();
+  });
+
+  function activateAboutTab(activeTab) {
     aboutTabs.forEach((t) => {
-      const isActive = t === tab;
+      const isActive = t === activeTab;
       t.classList.toggle("active", isActive);
       t.setAttribute("aria-selected", isActive);
+      t.setAttribute("tabindex", isActive ? "0" : "-1");
     });
     aboutPanels.forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+      panel.hidden = panel.dataset.panel !== activeTab.dataset.tab;
     });
-  });
+  }
 });
 
 /* ---------- 8. PROJECTS ---------- */
@@ -203,10 +221,27 @@ if (projectList) {
   // Build one button per project
   PROJECTS.forEach((p, i) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "project-tab";
     btn.setAttribute("role", "tab");
+    btn.id = "projectTab-" + i;
+    btn.setAttribute("aria-controls", "projectInfo");
+    btn.setAttribute("aria-selected", "false");
+    btn.setAttribute("tabindex", "-1");
     btn.textContent = p.title;
     btn.addEventListener("click", () => showProject(i));
+    btn.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const buttons = [...projectList.children];
+      let nextIndex = i;
+      if (event.key === "ArrowRight") nextIndex = (i + 1) % buttons.length;
+      if (event.key === "ArrowLeft") nextIndex = (i - 1 + buttons.length) % buttons.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = buttons.length - 1;
+      showProject(nextIndex);
+      buttons[nextIndex].focus();
+    });
     projectList.appendChild(btn);
   });
 
@@ -217,7 +252,9 @@ if (projectList) {
     [...projectList.children].forEach((btn, i) => {
       btn.classList.toggle("active", i === index);
       btn.setAttribute("aria-selected", i === index);
+      btn.setAttribute("tabindex", i === index ? "0" : "-1");
     });
+    projectInfo.setAttribute("aria-labelledby", "projectTab-" + index);
 
     // fill in the text
     document.getElementById("projectYear").textContent = p.year;
@@ -259,21 +296,43 @@ if (emailLink) {
   emailLink.textContent = EMAIL;
 
   const copyBtn = document.getElementById("copyBtn");
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(EMAIL)
-      .then(() => {
-        copyBtn.textContent = "Copied";
-        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
-      })
-      .catch(() => { copyBtn.textContent = "Copy"; });
+  copyBtn.addEventListener("click", async () => {
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        copied = true;
+      } catch (_) {}
+    }
+    if (!copied) {
+      const textarea = document.createElement("textarea");
+      textarea.value = EMAIL;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand("copy");
+      textarea.remove();
+    }
+    copyBtn.textContent = copied ? "Copied" : "Copy failed";
+    setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
   });
 
   const contactForm = document.getElementById("contactForm");
   const formNote = document.getElementById("formNote");
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    // TODO: connect this to a form service (Formspree, EmailJS, Web3Forms) when you host the site.
-    formNote.textContent = "This form is not connected yet. Hook it up to a form service when you host the site, then messages will reach your inbox.";
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const senderEmail = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const subject = encodeURIComponent("Portfolio inquiry from " + name);
+    const body = encodeURIComponent(
+      "Name: " + name + "\nEmail: " + senderEmail + "\n\n" + message
+    );
+    formNote.textContent = "Opening your email app to send this message.";
     formNote.hidden = false;
+    window.location.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
   });
 }

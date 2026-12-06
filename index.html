@@ -74,14 +74,14 @@
 
       <div class="fade">
         <div class="tabs" role="tablist" id="aboutTabs">
-          <button class="tab active" role="tab" aria-selected="true" data-tab="story">My story</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="facts">Quick facts</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="experience">Experience</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="education">Education</button>
+          <button class="tab active" type="button" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true" tabindex="0" data-tab="story">My story</button>
+          <button class="tab" type="button" role="tab" id="tab-facts" aria-controls="panel-facts" aria-selected="false" tabindex="-1" data-tab="facts">Quick facts</button>
+          <button class="tab" type="button" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1" data-tab="experience">Experience</button>
+          <button class="tab" type="button" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1" data-tab="education">Education</button>
         </div>
 
         <!-- My story -->
-        <div class="panel" data-panel="story">
+        <div class="panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story" data-panel="story">
           <div class="story">
             <div class="story-text">
               <p class="lead">I am a developing web developer who enjoys turning ideas into clear, practical websites that are easy for people to use.</p>
@@ -93,7 +93,7 @@
         </div>
 
         <!-- Quick facts -->
-        <div class="panel" data-panel="facts" hidden>
+        <div class="panel" id="panel-facts" role="tabpanel" aria-labelledby="tab-facts" data-panel="facts" hidden>
           <div class="fact-grid">
             <div class="card hover fact-card"><span class="label">Age</span><strong>21</strong></div>
             <div class="card hover fact-card"><span class="label">Based in</span><strong>Bayugan City</strong></div>
@@ -155,7 +155,7 @@
         </div>
 
         <!-- Experience -->
-        <div class="panel" data-panel="experience" hidden>
+        <div class="panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" data-panel="experience" hidden>
           <div class="timeline">
             <article class="timeline-item">
               <span class="timeline-year">2024</span>
@@ -175,7 +175,7 @@
         </div>
 
         <!-- Education -->
-        <div class="panel" data-panel="education" hidden>
+        <div class="panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" data-panel="education" hidden>
           <div class="education-list">
             <article class="education-item">
               <span class="education-year">2022 – Present</span>
@@ -217,7 +217,7 @@
       </div>
 
       <div class="skill-grid">
-        <div class="fade" style="transition-delay: 0ms">
+        <div class="fade delay-0">
           <div class="card hover skill-card">
             <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
             <h3>Frontend</h3>
@@ -227,7 +227,7 @@
           </div>
         </div>
 
-        <div class="fade" style="transition-delay: 110ms">
+        <div class="fade delay-110">
           <div class="card hover skill-card">
             <span class="skill-icon" aria-hidden="true">{ }</span>
             <h3>Backend &amp; Data</h3>
@@ -237,7 +237,7 @@
           </div>
         </div>
 
-        <div class="fade" style="transition-delay: 220ms">
+        <div class="fade delay-220">
           <div class="card hover skill-card">
             <span class="skill-icon" aria-hidden="true">&gt;_</span>
             <h3>Tools</h3>
@@ -269,9 +269,9 @@
           <figcaption id="projectCaption"></figcaption>
         </figure>
 
-        <div class="project-info panel" id="projectInfo">
+        <div class="project-info panel" id="projectInfo" role="tabpanel" aria-labelledby="projectTab-0">
           <span class="label" id="projectYear"></span>
-          <h3 id="projectTitle"></h3>
+          <h3 id="projectTitle">Intercodam</h3>
           <p id="projectText"></p>
           <div class="tags" id="projectTags"></div>
           <div class="links">
@@ -293,21 +293,21 @@
       </div>
 
       <div class="cert-grid">
-        <div class="fade" style="transition-delay: 0ms">
+        <div class="fade delay-0">
           <a class="card hover cert" href="assets/certificate-html.png" target="_blank" rel="noopener">
             <img class="cert-preview" src="assets/certificate-html.png" alt="Sololearn Introduction to HTML certificate awarded to Anthony Adlawon">
             <div class="cert-details"><h3>Introduction to HTML</h3><p>Sololearn · 2026</p></div>
             <span class="arrow-link" aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="fade" style="transition-delay: 110ms">
+        <div class="fade delay-110">
           <a class="card hover cert" href="assets/certificate-css.png" target="_blank" rel="noopener">
             <img class="cert-preview" src="assets/certificate-css.png" alt="Sololearn Introduction to CSS certificate awarded to Anthony Adlawon">
             <div class="cert-details"><h3>Introduction to CSS</h3><p>Sololearn · 2026</p></div>
             <span class="arrow-link" aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="fade" style="transition-delay: 0ms">
+        <div class="fade delay-0">
           <a class="card hover cert" href="assets/certificate-javascript.png" target="_blank" rel="noopener">
             <img class="cert-preview" src="assets/certificate-javascript.png" alt="Sololearn Introduction to JavaScript certificate awarded to Anthony Adlawon">
             <div class="cert-details"><h3>Introduction to JavaScript</h3><p>Sololearn · 2026</p></div>
@@ -341,7 +341,7 @@
             <form class="form" id="contactForm">
               <div class="field">
                 <label for="contact-name">Your name</label>
-                <input id="contact-name" name="name" placeholder="Juan Dela Cruz" required>
+                <input id="contact-name" name="name" type="text" placeholder="Juan Dela Cruz" required>
               </div>
               <div class="field">
                 <label for="contact-email">Your email</label>

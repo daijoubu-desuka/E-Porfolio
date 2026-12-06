@@ -180,6 +180,9 @@ h2 { font-family: var(--font-display); font-weight: 800; text-wrap: balance; fon
 /* Scroll reveal: hidden until the section scrolls into view */
 .fade { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .fade.is-in { opacity: 1; transform: none; }
+.fade.delay-0 { transition-delay: 0ms; }
+.fade.delay-110 { transition-delay: 110ms; }
+.fade.delay-220 { transition-delay: 220ms; }
 
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s; }
 .card.hover:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: rgba(24, 201, 100, 0.55); }
